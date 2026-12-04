@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="SLrA0GZ8w-SF6qrLG3Qeh66byZ2bT0gmyxF6-BiZiEo" />
     <title>Matar Voniane — Réseaux & Cybersécurité</title>
+
+      <meta name="description" content="Portfolio de Matar Voniane, étudiant en L3 Informatique option Réseaux & Sécurité (UCAD, Dakar). Projets NetDevOps, administration Linux, audits et certifications Cisco / TryHackMe.">
+    <link rel="canonical" href="https://portfolio.matarvoniane1516.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Matar Voniane — Réseaux & Cybersécurité" />
+    <meta property="og:description" content="Portfolio de Matar Voniane : projets réseaux, hardening Linux, scripting Python/Bash et labs cybersécurité." />
+    <meta property="og:url" content="https://portfolio.matarvoniane1516.workers.dev/" />
+
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -823,6 +831,24 @@
             color: #070b14;
             box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
         }
+        .cisco-nav-btn {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent-cyan);
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.cisco-nav-btn:hover {
+    background: var(--accent-cyan);
+    color: #070b14;
+}
+
 
 
 
@@ -1069,25 +1095,35 @@
                     </a>
                 </div>
 
-                                <!-- Carte Cisco Networking Academy -->
-                <div class="card cert-card">
-                    <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
-                            <span class="project-type" style="margin: 0;">CERTIFICATION RÉSEAU</span>
-                            <span class="timeline-date">Certifié</span>
-                        </div>
-                        <div class="cert-preview">
-                            <img src="IMAGES/apercu_certif_netacad.png" alt="Certificat Cisco Network Technician">
-                        </div>
-                        <h3 style="margin-top: 1rem;">Cisco — Network Technician Career Path</h3>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                            Configuration de routeurs et commutateurs, adressage IPv4/IPv6, dépannage réseau et sécurité des équipements.
-                        </p>
-                    </div>
-                    <a href="PDF/Network_Technician_Career_Path_certificate_matarvoniane1516-gmail-com_433677be-15bc-4ad4-9465-07704240fd1f.pdf" target="_blank" class="cert-link">
-                        Voir le certificat officiel (PDF) →
-                    </a>
-                </div>
+             
+                <!-- Carte Cisco Networking Academy -->
+<div class="card cert-card" id="cisco-card">
+    <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+            <span class="project-type" style="margin: 0;">CERTIFICATIONS CISCO</span>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button type="button" class="cisco-nav-btn" onclick="changerCertificat(-1)">‹</button>
+                <span id="cisco-compteur" style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-secondary);">1 / 7</span>
+                <button type="button" class="cisco-nav-btn" onclick="changerCertificat(1)">›</button>
+            </div>
+        </div>
+
+        <div id="cisco-contenu" style="transition: opacity 0.25s ease;">
+            <div class="cert-preview">
+                <img id="cisco-img" src="IMAGES/apercu_certif_netacad.png" onerror="this.src='IMAGES/apercu_certif_netacad.png'" alt="Certificat Cisco Network Technician">
+            </div>
+            <h3 id="cisco-titre" style="margin-top: 1rem;">Cisco — Network Technician Career Path</h3>
+            <p id="cisco-desc" style="color: var(--text-secondary); font-size: 0.9rem;">
+                Parcours complet : configuration de routeurs et commutateurs, adressage IPv4/IPv6, dépannage réseau et sécurité des équipements.
+            </p>
+        </div>
+    </div>
+
+    <a id="cisco-lien" href="PDF/Network_Technician_Career_Path_certificate_matarvoniane1516-gmail-com_433677be-15bc-4ad4-9465-07704240fd1f.pdf" target="_blank" class="cert-link">
+        Voir le certificat officiel (PDF) →
+    </a>
+</div>
+
 
         </section>
 	                     
@@ -1178,13 +1214,13 @@
 
     <footer>
         <div class="container">
-            Conçu & sécurisé par Matar Voniane • Hébergé sur Cloudflare Pages
+            Conçu & sécurisé par Matar Voniane • Hébergé par Cloudflare Pages
         </div>
     </footer>
 
        <script>
         function copyEmail() {
-            const email = "[votre.email@exemple.com]";
+            const email = "matarvoniane1516@gmail.com";
             navigator.clipboard.writeText(email);
             const msg = document.getElementById("copy-msg");
             msg.style.display = "block";
@@ -1358,6 +1394,102 @@
             }
             animateNetwork();
         });
+    const mesCertificats = [
+    {
+        titre: "Cisco — Network Technician Career Path",
+        desc: "Parcours complet : configuration de routeurs et commutateurs, adressage IPv4/IPv6, dépannage réseau et sécurité des équipements.",
+        img: "IMAGES/apercu_certif_netacad.png",
+        pdf: "PDF/Network_Technician_Career_Path_certificate_matarvoniane1516-gmail-com_433677be-15bc-4ad4-9465-07704240fd1f.pdf"
+    },
+    {
+        titre: "Cisco — Introduction to Cybersecurity",
+        desc: "Analyse des cybermenaces, protection des données et de la vie privée, vulnérabilités réseau et bonnes pratiques défensives.",
+        img: "IMAGES/introduction_to_cybersecurity.png",
+        pdf: "PDF/Introduction_to_Cybersecurity_certificate_matarvoniane1516-gmail-com_825055ef-e03b-40ee-bbf0-6b0b47c3a044.pdf"
+    },
+    {
+        titre: "Cisco — Network Support and Security",
+        desc: "Sécurisation des terminaux et des réseaux locaux, contrôle d'accès, gestion des incidents et support technique.",
+        img: "IMAGES/network_support_and_security.png",
+        pdf: "PDF/Network_Support_and_Security_certificate_matarvoniane1516-gmail-com_11aad713-3879-40f9-a8d1-591dd75cc6f7.pdf"
+    },
+    {
+        titre: "Cisco — Networking Devices and Initial Configuration",
+        desc: "Architecture des équipements réseau, configuration initiale sous Cisco IOS, virtualisation et services cloud.",
+        img: "IMAGES/equipm_reseau_config_basic.png",
+        pdf: "PDF/Networking_Devices_and_Initial_Configuration_certificate_matarvoniane1516-gmail-com_32ee8796-d700-4c5a-a3cd-b367be09a843.pdf"
+    },
+    {
+        titre: "Cisco — Network Addressing and Basic Troubleshooting",
+        desc: "Sous-réseautage IPv4/IPv6, couche physique et liaison de données, diagnostic et résolution des pannes réseau.",
+        img: "IMAGES/network_addressing_and_basictrsh.png",
+        pdf: "PDF/Network_Addressing_and_Basic_Troubleshooting_certificate_matarvoniane1516-gmail-com_677b4e4f-c34c-4ae3-b648-74397af6a080.pdf"
+    },
+    {
+        titre: "Cisco — Networking Basics",
+        desc: "Fondamentaux des communications réseau, protocoles TCP/IP, fonctionnement d'Ethernet, Wi-Fi et routage de base.",
+        img: "IMAGES/notiondebase_reseau.png",
+        pdf: "PDF/Networking_Basics_certificate_matarvoniane1516-gmail-com_f7691842-2617-40af-914d-97d579e4a69f.pdf"
+    },
+    {
+        titre: "Cisco — Python Essentials 1",
+        desc: "Fondamentaux de la programmation Python : algorithmique, structures de données, fonctions et scripting.",
+        img: "IMAGES/python_essentianl_1.png",
+        pdf: "PDF/Python_Essentials_1_certificate_matarvoniane1516-gmail-com_f5a689b4-8cbc-43bc-a42d-05fff239a7b4.pdf"
+    }
+];
+
+
+let indexCertif = 0;
+
+function changerCertificat(direction) {
+    const contenu = document.getElementById("cisco-contenu");
+    contenu.style.opacity = 0;
+
+    setTimeout(() => {
+        indexCertif = (indexCertif + direction + mesCertificats.length) % mesCertificats.length;
+        const cert = mesCertificats[indexCertif];
+
+        document.getElementById("cisco-titre").textContent = cert.titre;
+        document.getElementById("cisco-desc").textContent = cert.desc;
+        document.getElementById("cisco-img").src = cert.img;
+        document.getElementById("cisco-img").alt = cert.titre;
+        document.getElementById("cisco-lien").href = cert.pdf;
+        document.getElementById("cisco-compteur").textContent = `${indexCertif + 1} / ${mesCertificats.length}`;
+
+        contenu.style.opacity = 1;
+    }, 200);
+}
+
+document.getElementById("cisco-compteur").textContent = `1 / ${mesCertificats.length}`;
+
+const carteCisco = document.getElementById("cisco-card");
+let timerCertif = setInterval(() => changerCertificat(1), 4000);
+
+carteCisco.addEventListener("mouseenter", () => clearInterval(timerCertif));
+carteCisco.addEventListener("mouseleave", () => {
+    timerCertif = setInterval(() => changerCertificat(1), 4000);
+});
+
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Matar Voniane",
+      "jobTitle": "Étudiant en Informatique — Réseaux & Cybersécurité",
+      "url": "https://portfolio.matarvoniane1516.workers.dev",
+      "alumniOf": {
+        "@type": "University",
+        "name": "Université Cheikh Anta Diop (UCAD)"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dakar",
+        "addressCountry": "SN"
+      }
+    }
     </script>
 
 </body>
